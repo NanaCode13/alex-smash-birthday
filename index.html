@@ -55,12 +55,14 @@ body::after {
   width: 100%;
   max-width: 720px;
   margin: 12px auto 28px;
-  border: 4px solid var(--yellow);
+  border: 1px solid rgba(245,196,0,.25);
+  border-radius: 34px;
   box-shadow:
-    0 0 0 2px #7a5c00,
-    0 0 0 5px var(--red),
-    0 0 34px rgba(245,196,0,0.22);
-  background: var(--panel);
+    0 20px 60px rgba(0,0,0,.55),
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    0 0 40px rgba(245,196,0,0.10);
+  background: linear-gradient(180deg, rgba(16,18,26,.96), rgba(10,12,20,.98));
+  backdrop-filter: blur(14px);
   animation: smashIn .55s cubic-bezier(0.22,1,0.36,1) both;
   overflow: hidden;
 }
@@ -209,20 +211,30 @@ body::after {
 .portrait-col::before {
   content:'';
   position:absolute;
-  width:170px;
-  height:170px;
-  background: radial-gradient(circle, rgba(26,90,255,0.35) 0%, transparent 70%);
-  top:20px;
+  width:190px;
+  height:190px;
+  background: radial-gradient(circle, rgba(26,90,255,0.42) 0%, rgba(245,196,0,.10) 38%, transparent 72%);
+  top:16px;
   left:50%;
   transform:translateX(-50%);
+  animation: auraPulse 4s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%,100% { opacity:.72; transform:translateX(-50%) scale(.96); filter: blur(0px); }
+  50% { opacity:1; transform:translateX(-50%) scale(1.08); filter: blur(2px); }
 }
 
 .char-box {
   width: 132px;
   height: 132px;
-  border: 3px solid var(--yellow);
-  box-shadow: 0 0 0 1px #7a5c00, inset 0 0 20px rgba(26,90,255,0.4);
-  background: linear-gradient(160deg, #0a2a80, #04103a);
+  border: 1px solid rgba(245,196,0,.28);
+  border-radius: 28px;
+  box-shadow:
+    0 12px 34px rgba(0,0,0,.38),
+    inset 0 0 24px rgba(26,90,255,0.22),
+    0 0 24px rgba(245,196,0,0.08);
+  background: linear-gradient(160deg, #102b73, #08152f);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -328,10 +340,15 @@ body::after {
 }
 
 .msg-box {
-  border: 1px solid rgba(245,196,0,0.3);
-  background: rgba(0,0,0,0.45);
-  padding: 16px 14px;
+  border: 1px solid rgba(245,196,0,0.14);
+  background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+  backdrop-filter: blur(10px);
+  padding: 18px 16px;
   position:relative;
+  border-radius: 22px;
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.22),
+    inset 0 0 0 1px rgba(255,255,255,.03);
   animation: fadeUp .7s ease both;
 }
 
@@ -361,10 +378,15 @@ body::after {
 .msg-box p em { color:#88bbff; font-style:italic; }
 
 .special-box {
-  border:2px solid var(--red);
-  background: linear-gradient(135deg, rgba(212,0,15,0.1), rgba(0,0,0,0.5));
-  padding:16px 14px;
+  border:1px solid rgba(255,80,100,.22);
+  background: linear-gradient(135deg, rgba(212,0,15,0.14), rgba(255,255,255,.03));
+  backdrop-filter: blur(12px);
+  padding:18px 16px;
   position:relative;
+  border-radius: 26px;
+  box-shadow:
+    0 12px 34px rgba(212,0,15,.16),
+    inset 0 0 0 1px rgba(255,255,255,.03);
   animation: fadeUp .7s .15s ease both;
 }
 
@@ -410,20 +432,20 @@ body::after {
 
 .power-button {
   width: 100%;
-  border: 3px solid var(--yellow);
+  border: 1px solid rgba(245,196,0,.35);
+  border-radius: 24px;
   background:
     linear-gradient(180deg, #ff3344 0%, #d4000f 45%, #770006 100%);
   color: var(--yellow2);
   font-family:'Black Ops One', cursive;
   font-size: clamp(14px, 4vw, 20px);
   letter-spacing: .08em;
-  padding: 16px 12px;
+  padding: 18px 14px;
   text-shadow: 2px 2px 0 #650005, 0 0 16px rgba(245,196,0,.65);
   box-shadow:
-    inset 0 0 16px rgba(255,255,255,.12),
-    0 0 0 2px #6b0008,
-    0 0 22px rgba(212,0,15,.45),
-    0 0 30px rgba(245,196,0,.22);
+    inset 0 0 16px rgba(255,255,255,.10),
+    0 14px 28px rgba(212,0,15,.26),
+    0 0 30px rgba(245,196,0,.12);
   cursor: pointer;
   position: relative;
   overflow: hidden;
@@ -466,12 +488,16 @@ body::after {
 
 .activated-panel {
   display:none;
-  border: 2px solid var(--yellow);
-  background: radial-gradient(circle at top, rgba(245,196,0,.18), rgba(0,0,0,.58));
-  padding: 14px;
+  border: 1px solid rgba(245,196,0,.28);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(245,196,0,.06));
+  backdrop-filter: blur(12px);
+  padding: 18px;
   text-align:center;
-  margin-top: 12px;
-  box-shadow: 0 0 24px rgba(245,196,0,.22);
+  margin-top: 14px;
+  box-shadow:
+    0 14px 34px rgba(245,196,0,.10),
+    inset 0 0 0 1px rgba(255,255,255,.04);
 }
 
 .activated-panel.show {
@@ -572,15 +598,16 @@ body::after {
 .hud-star { font-size:16px; filter:drop-shadow(0 0 5px rgba(245,196,0,0.7)); }
 
 .bottom-bar {
-  background: linear-gradient(90deg, #04103a, #03174a, #04103a);
-  border-top: 2px solid rgba(245,196,0,0.4);
-  padding: 12px;
+  background: linear-gradient(90deg, rgba(4,16,58,.88), rgba(3,23,74,.95), rgba(4,16,58,.88));
+  border-top: 1px solid rgba(245,196,0,0.18);
+  padding: 16px;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:8px;
   flex-wrap: wrap;
   text-align:center;
+  backdrop-filter: blur(12px);
 }
 
 .bb-text {
@@ -745,15 +772,29 @@ body::after {
         </div>
       </div>
 
-      <div class="p1-badge">LEVEL 34</div>
+      <div class="p1-badge">BLESSED MODE</div>
     </div>
 
     <div class="right-col">
-      <div class="msg-box" data-label="P1 MESSAGE" style="animation-delay:.3s">
+      <div class="msg-box" data-label="PLAYER PROFILE" style="animation-delay:.3s">
+        <p style="font-family:'Black Ops One', cursive; color:var(--yellow2); letter-spacing:.08em; margin-bottom:10px; font-size:13px; text-shadow:0 0 12px rgba(245,196,0,.3);">
+          HABILIDADES SECRETAS:
+        </p>
         <p>
-          Lo que más deseo para ti hoy es que <strong>Dios te siga dando cada día más sabiduría de Su Palabra</strong>,
-          que te permita entender más y más las Escrituras, y que continúes poniéndolo a Él primero en tu vida —
-          porque es ahí donde están <strong>todas sus bendiciones</strong>.
+          • Filosófico<br>
+          • Altamente Analítico<br>
+          • Conciencia Germofóbica Nv.99<br>
+          • Inteligencia Legendaria<br>
+          • Inesperadamente Chistoso<br>
+          • Alma de Niño<br>
+          • Humildemente Auténtico<br>
+          • Nivel Raro de Sinceridad
+        </p>
+      </div>
+
+      <div class="msg-box" data-label="MESSAGE FROM PLAYER 2" style="animation-delay:.45s">
+        <p>
+          Lo que más deseo para ti hoy es que Dios te siga dando cada día más sabiduría de Su Palabra, que te permita entender más y más las Escrituras, y que continúes poniéndolo a Él primero en tu vida, porque es ahí donde están <strong>todas Sus bendiciones</strong>.
         </p>
       </div>
 
@@ -764,7 +805,7 @@ body::after {
         </p>
       </div>
 
-      <div class="msg-box" data-label="FINAL MESSAGE" style="animation-delay:.45s">
+      <div class="msg-box" data-label="FINAL BLESSING" style="animation-delay:.55s">
         <p>
           Que el Señor te llene de <em>bendiciones espirituales</em>, te permita servirle con <strong>todos los dones que tiene para ti</strong>, y coloque en tu vida esa <strong>paz, tranquilidad y felicidad que solo Él puede dar</strong>. ¡Que Dios te bendiga enormemente, Alex!
         </p>
@@ -884,7 +925,8 @@ function launchStars() {
 function activateFinalSmash() {
   playUnlockSound();
   button.classList.add('activated');
-  button.textContent = 'LEGENDARY ITEM ACQUIRED';
+  button.textContent = '⚠ PLAYER 2 MAY REGRET THIS ⚠';
+  button.disabled = true;
   panel.classList.add('show');
 
   flash.classList.remove('final-flash');
@@ -902,6 +944,22 @@ function activateFinalSmash() {
 }
 
 button.addEventListener('click', activateFinalSmash);
+
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  frame.addEventListener('mousemove', (event) => {
+    if (frame.classList.contains('final-active')) return;
+    const rect = frame.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const rotateY = ((x / rect.width) - 0.5) * 3;
+    const rotateX = ((0.5 - y / rect.height)) * 3;
+    frame.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  frame.addEventListener('mouseleave', () => {
+    frame.style.transform = '';
+  });
+}
 </script>
 </body>
 </html>
